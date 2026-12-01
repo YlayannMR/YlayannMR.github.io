@@ -66,7 +66,7 @@ def render(item, kind, prev=None, nxt=None):
             (f'<a class="btn" href="{nxt["slug"]}.html">{html.escape(nxt["short"])} →</a>' if nxt else "") + "</div>"
     page = f"""{HEAD.replace("{{title}}", html.escape(item["short"]) + " · Ylayann Malouda-Ribardiere").replace("{{base}}", "../")}
 <body>
-{NAV.replace("{{base}}", "../index.html")}
+{NAV.replace("{{base}}", "../index.html").replace("{{cv}}", "../assets/CV_Ylayann_Malouda-Ribardiere.pdf")}
 <main class="article">
 <div class="crumbs"><a href="../index.html">~</a> / <a href="../index.html#{"ctf" if kind == "writeups" else item["slug"]}">{section.lower()}</a> / {item["slug"]}</div>
 <div class="head">

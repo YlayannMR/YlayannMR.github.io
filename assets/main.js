@@ -44,3 +44,10 @@ if (links.length && io) {
   }), { rootMargin: '-45% 0px -50% 0px' });
   links.forEach(a => { const s = document.querySelector(a.getAttribute('href')); if (s) spy.observe(s); });
 }
+
+// Barre de progression de lecture
+const bar = document.querySelector('.progress');
+if (bar) {
+  const upd = () => { const h = document.documentElement.scrollHeight - innerHeight; bar.style.width = (h > 0 ? scrollY / h * 100 : 0) + '%'; };
+  addEventListener('scroll', upd, { passive: true }); upd();
+}
